@@ -1,8 +1,14 @@
 import { World, IWorldOptions, setWorldConstructor } from '@cucumber/cucumber';
-import { Browser, BrowserContext, Page, chromium, firefox, webkit } from 'playwright';
+import {
+  Browser,
+  BrowserContext,
+  Page,
+  chromium,
+  firefox,
+  webkit,
+} from 'playwright';
 import { ReportManager } from './report-manager';
-
-const config = require('config');
+import config from 'config';
 
 export interface CustomWorldOptions extends IWorldOptions {
   headless?: boolean;
@@ -24,7 +30,7 @@ export class CustomWorld extends World {
   private getDefaultBrowser(): string {
     // Check BROWSER environment variable
     const browserEnv = process.env.BROWSER?.toLowerCase();
-    
+
     switch (browserEnv) {
       case 'chrome':
       case 'chromium':
@@ -42,7 +48,11 @@ export class CustomWorld extends World {
 
   async init(browserName?: string): Promise<void> {
     // Get default config settings
-    const browserConfig = config.get('browser');
+    const browserConfig = config.get('browser') as {
+      headless: boolean;
+      slowMo: number;
+      devtools: boolean;
+    };
 
     // Start with config defaults
     let headless: boolean = browserConfig.headless;
@@ -51,7 +61,7 @@ export class CustomWorld extends World {
 
     // Check if we're in debug mode (DEVTOOLS is set to true)
     const isDebugMode = process.env.DEVTOOLS === 'true';
-    
+
     // Check if we're in headed mode (HEADLESS is explicitly set to false)
     const isHeadedMode = process.env.HEADLESS === 'false';
 
@@ -71,15 +81,15 @@ export class CustomWorld extends World {
     if (process.env.HEADLESS !== undefined) {
       headless = process.env.HEADLESS !== 'false';
     }
-    
+
     if (process.env.SLOW_MO !== undefined) {
       slowMo = parseInt(process.env.SLOW_MO || '0', 10);
     }
-    
+
     if (process.env.DEVTOOLS !== undefined) {
       devtools = process.env.DEVTOOLS === 'true';
     }
-    
+
     // Use provided browser name or determine from environment/config
     const browserToLaunch = browserName || this.getDefaultBrowser();
 
@@ -101,8 +111,11 @@ export class CustomWorld extends World {
 
     // Normalize browser name for consistent folder naming
     // Always use 'chrome' for chromium-based browsers, keep others as-is
-    const normalizedBrowser = browserToLaunch.toLowerCase() === 'chromium' ? 'chrome' : browserToLaunch.toLowerCase();
-    
+    const normalizedBrowser =
+      browserToLaunch.toLowerCase() === 'chromium'
+        ? 'chrome'
+        : browserToLaunch.toLowerCase();
+
     // Set browser in ReportManager for proper folder structure
     this.reportManager.setBrowser(normalizedBrowser);
 
@@ -112,7 +125,7 @@ export class CustomWorld extends World {
     });
 
     this.page = await this.context.newPage();
-    
+
     // Set default timeouts
     this.page.setDefaultTimeout(30000);
     this.page.setDefaultNavigationTimeout(30000);
@@ -133,20 +146,26 @@ export class CustomWorld extends World {
   async takeScreenshot(name: string): Promise<void> {
     if (this.page) {
       const screenshotPath = this.reportManager.getCustomScreenshotPath(name);
-      await this.page.screenshot({ 
+      await this.page.screenshot({
         path: screenshotPath,
-        fullPage: true 
+        fullPage: true,
       });
       console.log(`📸 Screenshot saved: ${screenshotPath}`);
     }
   }
 
-  async takeStepScreenshot(stepType: 'before' | 'after', stepName: string): Promise<void> {
+  async takeStepScreenshot(
+    stepType: 'before' | 'after',
+    stepName: string
+  ): Promise<void> {
     if (this.page) {
-      const screenshotPath = this.reportManager.getNextScreenshotPath(stepType, stepName);
-      await this.page.screenshot({ 
+      const screenshotPath = this.reportManager.getNextScreenshotPath(
+        stepType,
+        stepName
+      );
+      await this.page.screenshot({
         path: screenshotPath,
-        fullPage: true 
+        fullPage: true,
       });
       console.log(`📸 Step screenshot saved: ${screenshotPath}`);
     }

@@ -41,7 +41,10 @@ export class PageRegistry {
     const dummyPage = {
       goto: () => Promise.resolve(),
       waitForLoadState: () => Promise.resolve(),
-      locator: () => ({ waitFor: () => Promise.resolve(), isVisible: () => Promise.resolve(false) }),
+      locator: () => ({
+        waitFor: () => Promise.resolve(),
+        isVisible: () => Promise.resolve(false),
+      }),
     } as unknown as Page;
 
     // Discover page names by creating temporary instances
@@ -51,7 +54,9 @@ export class PageRegistry {
         const pageName = (tempInstance as any).pageKey; // Access the protected pageKey
         if (pageName) {
           this.registry.set(pageName, PageClass);
-          console.log(`Auto-registered page: '${pageName}' -> ${PageClass.name}`);
+          console.log(
+            `Auto-registered page: '${pageName}' -> ${PageClass.name}`
+          );
         }
       } catch (error) {
         console.warn(`Failed to register page class ${PageClass.name}:`, error);
@@ -71,7 +76,7 @@ export class PageRegistry {
   static getPage(pageName: string, page: Page): BasePage {
     const registry = this.initializeRegistry();
     const PageClass = registry.get(pageName);
-    
+
     if (!PageClass) {
       const availablePages = this.getAvailablePages().join(', ');
       throw new Error(
@@ -105,11 +110,14 @@ export class PageRegistry {
    * Get registry statistics for debugging
    * @returns Object with registry information
    */
-  static getRegistryInfo(): { count: number; pages: { name: string; class: string }[] } {
+  static getRegistryInfo(): {
+    count: number;
+    pages: { name: string; class: string }[];
+  } {
     const registry = this.initializeRegistry();
     const pages = Array.from(registry.entries()).map(([name, PageClass]) => ({
       name,
-      class: PageClass.name
+      class: PageClass.name,
     }));
     return { count: registry.size, pages };
   }

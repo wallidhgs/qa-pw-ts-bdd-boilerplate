@@ -6,7 +6,7 @@ A modern BDD testing setup with Cucumber/Gherkin, Playwright, TypeScript, Bun.js
 
 - **Cucumber/Gherkin** - Behavior-driven development with readable test scenarios
 - **Playwright** - Modern browser automation library
-- **TypeScript** - Type-safe JavaScript development  
+- **TypeScript** - Type-safe JavaScript development
 - **Bun.js** - Fast JavaScript runtime and package manager
 - **ESLint** - Code linting and formatting
 - **Prettier** - Code formatting
@@ -42,7 +42,7 @@ A modern BDD testing setup with Cucumber/Gherkin, Playwright, TypeScript, Bun.js
 ### Browser-Specific Tests
 
 - **Chrome/Chromium**: `bun run test:chrome`
-- **Firefox**: `bun run test:firefox`  
+- **Firefox**: `bun run test:firefox`
 - **WebKit/Safari**: `bun run test:webkit`
 
 ### Reporting
@@ -96,6 +96,7 @@ BROWSER=chrome
 Tests are written in Gherkin format and located in `src/features/`. Example:
 
 ### Feature File (`src/features/login.feature`):
+
 ```gherkin
 Feature: N2Y Login Page
   As a user
@@ -110,6 +111,7 @@ Feature: N2Y Login Page
 ```
 
 ### Step Definitions (`src/features/step-definitions/login-steps.ts`):
+
 ```typescript
 import { Given, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
@@ -128,14 +130,16 @@ Then('the page should load successfully', async function (this: CustomWorld) {
 ## 🎯 Sample Test
 
 The project includes a comprehensive login page test suite with scenarios for:
+
 - Basic page loading verification
-- Login form presence and visibility checks  
+- Login form presence and visibility checks
 - Mobile and desktop responsiveness testing
 - Basic accessibility validation
 
 ## 📊 Test Reports
 
 After running tests, reports are generated in the `reports/` directory:
+
 - **HTML Report**: `reports/cucumber-report.html`
-- **JSON Report**: `reports/cucumber-report.json`  
+- **JSON Report**: `reports/cucumber-report.json`
 - **Screenshots**: `reports/screenshots/`

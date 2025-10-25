@@ -28,7 +28,7 @@ export abstract class BasePage {
     const defaults = config.get<DefaultProperties>('pages.defaultProperties');
     const protocol = process.env.PROTOCOL || defaults.defaultProtocol;
     const baseUrl = process.env.BASE_URL || defaults.defaultBaseUrl;
-    
+
     const pageSettings = config.get<PageSettings>(`pages.urls.${this.pageKey}`);
     if (!pageSettings) {
       throw new Error(`Page settings not found for key: ${this.pageKey}`);
@@ -51,9 +51,9 @@ export abstract class BasePage {
   async navigate(): Promise<void> {
     const url = this.getUrl();
     console.log(`Navigating to: ${url}`);
-    await this.page.goto(url, { 
+    await this.page.goto(url, {
       waitUntil: 'domcontentloaded',
-      timeout: 30000 // 30 seconds timeout
+      timeout: 30000, // 30 seconds timeout
     });
     console.log(`Navigation completed to: ${url}`);
   }
@@ -63,9 +63,9 @@ export abstract class BasePage {
    */
   async goto(url: string): Promise<void> {
     console.log(`Navigating to: ${url}`);
-    await this.page.goto(url, { 
+    await this.page.goto(url, {
       waitUntil: 'domcontentloaded',
-      timeout: 30000 // 30 seconds timeout
+      timeout: 30000, // 30 seconds timeout
     });
     console.log(`Navigation completed to: ${url}`);
   }

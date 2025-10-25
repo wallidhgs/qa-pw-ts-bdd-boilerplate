@@ -29,7 +29,7 @@ export class ReportManager {
    */
   clearBrowserReports(): void {
     const browserReportsPath = path.join(this.reportsPath, this.browser);
-    
+
     // Ensure reports directory and browser-specific directory exist first
     if (!fs.existsSync(this.reportsPath)) {
       fs.mkdirSync(this.reportsPath, { recursive: true });
@@ -37,7 +37,7 @@ export class ReportManager {
     if (!fs.existsSync(browserReportsPath)) {
       fs.mkdirSync(browserReportsPath, { recursive: true });
     }
-    
+
     // Clear only the test scenario folders (which contain screenshots)
     // This preserves cucumber reports (cucumber-report.html/json) in the browser folder
     if (fs.existsSync(browserReportsPath)) {
@@ -45,7 +45,7 @@ export class ReportManager {
       for (const item of items) {
         const itemPath = path.join(browserReportsPath, item);
         const stat = fs.statSync(itemPath);
-        
+
         // Only remove directories (test scenarios), keep files (cucumber reports)
         if (stat.isDirectory()) {
           fs.rmSync(itemPath, { recursive: true, force: true });
@@ -73,7 +73,7 @@ export class ReportManager {
   setBrowser(browser: string): void {
     this.browser = browser;
     console.log(`📱 Browser set to: ${browser}`);
-    
+
     // Clear browser reports only once per session
     if (!this.clearedBrowsers.has(browser)) {
       this.clearBrowserReports();
@@ -93,15 +93,18 @@ export class ReportManager {
   /**
    * Get the next screenshot filename with step counter
    */
-  getNextScreenshotPath(stepType: 'before' | 'after', stepName: string): string {
+  getNextScreenshotPath(
+    stepType: 'before' | 'after',
+    stepName: string
+  ): string {
     // Only increment counter for 'before' steps
     if (stepType === 'before') {
       this.stepCounter++;
     }
-    
+
     const sanitizedStepName = this.sanitizeName(stepName);
     const filename = `${this.stepCounter.toString().padStart(2, '0')}-${stepType}-${sanitizedStepName}.png`;
-    
+
     const screenshotDir = path.join(
       this.reportsPath,
       this.browser,
@@ -150,7 +153,7 @@ export class ReportManager {
   getCucumberReportPaths(): { html: string; json: string } {
     return {
       html: path.join(this.reportsPath, `cucumber-report-${this.browser}.html`),
-      json: path.join(this.reportsPath, `cucumber-report-${this.browser}.json`)
+      json: path.join(this.reportsPath, `cucumber-report-${this.browser}.json`),
     };
   }
 

@@ -7,17 +7,17 @@ config();
 
 BeforeAll(async function () {
   console.log('🚀 Starting Cucumber tests with Playwright...');
-  
+
   // Note: Browser-specific cleanup happens automatically when setBrowser() is called
   // This preserves reports from other browsers that might be running in parallel
 });
 
 Before(async function (this: CustomWorld, scenario) {
   console.log(`📝 Starting scenario: ${scenario.pickle.name}`);
-  
+
   // Set scenario in ReportManager for proper folder structure
   this.reportManager.setScenario(scenario.pickle.name);
-  
+
   await this.init();
 });
 
@@ -27,7 +27,7 @@ After(async function (this: CustomWorld, scenario) {
   } else {
     console.log(`✅ Scenario passed: ${scenario.pickle.name}`);
   }
-  
+
   await this.cleanup();
 });
 

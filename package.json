@@ -9,15 +9,19 @@
     "test:chrome": "cross-env BROWSER=chrome TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register node_modules/@cucumber/cucumber/bin/cucumber.js",
     "test:firefox": "cross-env BROWSER=firefox TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register node_modules/@cucumber/cucumber/bin/cucumber.js",
     "test:webkit": "cross-env BROWSER=webkit TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register node_modules/@cucumber/cucumber/bin/cucumber.js",
-    "test:html-report": "cucumber-js --format html:reports/cucumber-report.html",
-    "test:json-report": "cucumber-js --format json:reports/cucumber-report.json",
-    "test:parallel": "cucumber-js --parallel 2",
-    "test:tags": "cucumber-js --tags",
+    "test:all": "bun run test:chrome; bun run test:firefox; bun run test:webkit",
+    "test:build": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register node_modules/@cucumber/cucumber/bin/cucumber.js --tags @never-matches --dry-run",
+    "test:parallel": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register node_modules/@cucumber/cucumber/bin/cucumber.js --parallel 2",
+    "test:tags:smoke": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register node_modules/@cucumber/cucumber/bin/cucumber.js --tags @smoke",
     "lint": "eslint . --ext .ts,.js",
     "lint:fix": "eslint . --ext .ts,.js --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "healthcheck": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register tools/healthcheck.ts",
+    "analyze:pages": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json node --require ts-node/register tools/gherkin-page-alias.ts",
+    "pre-commit": "bun run format && bun run lint && bun run healthcheck && bun run test:build",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^12.2.0",
@@ -32,10 +36,13 @@
     "dotenv": "^17.2.3",
     "eslint": "^9.38.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-formatter-compact": "^9.0.1",
     "eslint-plugin-prettier": "^5.5.4",
+    "husky": "^9.1.7",
     "playwright": "^1.56.1",
     "prettier": "^3.6.2",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.6"
   },
   "peerDependencies": {
     "typescript": "^5.9.3"
