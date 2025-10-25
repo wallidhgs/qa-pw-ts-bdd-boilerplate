@@ -1,0 +1,14 @@
+{
+    "recommendations": [
+        "alexkrechik.cucumberautocomplete",
+        "github.copilot",
+        "github.copilot-chat",
+        "michelemelluso.gitignore",
+        "eamodio.gitlens",
+        "oderwat.indent-rainbow",
+        "davidanson.vscode-markdownlint",
+        "oxc.oxc-vscode",
+        "ms-vscode.powershell",
+        "esbenp.prettier-vscode"
+    ]
+}
