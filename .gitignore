@@ -1,0 +1,9 @@
+# dependencies (bun install)
+node_modules
+
+#reports
+playwright-report
+reports
+test-results
+
+.env

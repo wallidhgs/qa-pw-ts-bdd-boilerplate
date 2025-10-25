@@ -1,0 +1,21 @@
+{
+  "pages": {
+    "defaultProperties": {
+      "defaultProtocol": "https",
+      "defaultBaseUrl": "n2y-main.com"
+    },
+    "urls": {
+      "login": {
+        "gherkinPageName": "login",
+        "domain": "login",
+        "path": "/Account/Login"
+      }
+    }
+  },
+  "browser": {
+    "defaultBrowser": "chromium",
+    "headless": false,
+    "slowMo": 200,
+    "devtools": false
+  }
+}
