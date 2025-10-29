@@ -52,7 +52,7 @@ If you want to change the behavior of the tests you can:
 - Copy `config/credentials.template.json` and rename to `config/credentials.json`
 - Adjust the values as required
 
->Soon: Azure secrets integration
+> Soon: Azure secrets integration
 
 ## Running Tests
 
@@ -61,14 +61,14 @@ If you want to change the behavior of the tests you can:
 - **Run all tests**: `bun run test`
 - **Run tests in headed mode**: `bun run test:headed`
 - **Debug tests**: `bun run test:debug`
-  - \*Using debug will run in **slowMo=1000**, **DevTools** open by default and **headed***
+  - \*Using debug will run in **slowMo=1000**, **DevTools** open by default and **headed\***
 - **Run tests in parallel**: `bun run test:parallel`
 - **Run smoke tests**: `bun run test:smoke`
 - **Run by test tags**: `bun run test -- --tags "@regression"`
 - **Run all browsers sequentially**: `bun run test:all`
 
->All tests run in the current configured browser \
->Running any test will result in a report on `./reports/` directory
+> All tests run in the current configured browser \
+> Running any test will result in a report on `./reports/` directory
 
 ### Browser-Specific Tests
 
@@ -76,7 +76,7 @@ If you want to change the behavior of the tests you can:
 - **Firefox**: `bun run test:firefox`
 - **WebKit/Safari**: `bun run test:webkit`
 
->Running any test will result in a report on `./reports/` directory
+> Running any test will result in a report on `./reports/` directory
 
 ### Health Check & Quality
 
@@ -152,7 +152,7 @@ The project includes Copilot-specific instructions in `.github/copilot-instructi
 1. Install and configure [Google dev tools mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/)
 2. Configure Copilot on your IDE
 3. Ask via Copilot `"Generate selectors for https://app.example.com/user/profile use profile as gherkin alias"` \
-  Alternative you can let the AI assign an alias for the page: `"Generate selectors for https://app.example.com/user/profile"`
+   Alternative you can let the AI assign an alias for the page: `"Generate selectors for https://app.example.com/user/profile"`
 
 This will create the skeleton with Classes, Locators, update the Page Registry and will update the documentation, but will not create any steps or features.
 
