@@ -2,7 +2,9 @@
 
 A modern BDD testing setup with Cucumber/Gherkin, Playwright, TypeScript, Bun.js, ESLint, and Prettier.
 
-## 🚀 Features
+> With optional usage for Copilot
+
+## Features
 
 - **Cucumber/Gherkin** - Behavior-driven development with readable test scenarios
 - **Playwright** - Modern browser automation library
@@ -12,32 +14,61 @@ A modern BDD testing setup with Cucumber/Gherkin, Playwright, TypeScript, Bun.js
 - **Prettier** - Code formatting
 - **Multi-browser support** - Chrome, Firefox, Safari
 
-## 📋 Prerequisites
+## Prerequisites
 
 - [Bun.js](https://bun.sh/) installed on your machine
+- [Git](https://git-scm.com/install/) installed and configured on your machine
 
-## 🛠️ Installation
+## Setup
 
-1. Clone the repository
-2. Install dependencies:
+### One Time Setup
 
-   ```bash
-   bun install
-   ```
+```sh
+# Clone the repository
+git clone https://github.com/wallidhgs/qa-pw-ts-bdd-boilerplate
 
-3. Install Playwright browsers:
+# Install dependencies
+bun install
 
-   ```bash
-   bunx playwright install
-   ```
+# Install Playwright browsers
+bunx playwright install
 
-## 🧪 Running Tests
+# Run the project health check
+bun run health
+```
+
+### Environment variables
+
+If you want to change the behavior of the tests you can:
+
+- Modify the value on `./config/default.json`
+- Create a different config file then setting the env to match your file
+  - `./config/stage.json` => `NODE_ENV=stage`
+  - Is not mandatory to overwrite all the values, just the one you want to change
+- Create a `.env` file using the template as base
+
+### Credentials Management
+
+- Copy `config/credentials.template.json` and rename to `config/credentials.json`
+- Adjust the values as required
+
+>Soon: Azure secrets integration
+
+## Running Tests
 
 ### Basic Test Commands
 
 - **Run all tests**: `bun run test`
 - **Run tests in headed mode**: `bun run test:headed`
 - **Debug tests**: `bun run test:debug`
+  - \*Using debug will run in **slowMo=1000**, **DevTools** open by default and **headed***
+- **Run tests in parallel**: `bun run test:parallel`
+- **Run smoke tests**: `bun run test:smoke`
+- **Run by test tags**: `bun run test -- --tags "@regression"`
+- **Run all browsers sequentially**: `bun run test:all`
+
+>All tests run in the current configured browser \
+>Running any test will result in a report on `./reports/` directory
 
 ### Browser-Specific Tests
 
@@ -45,24 +76,16 @@ A modern BDD testing setup with Cucumber/Gherkin, Playwright, TypeScript, Bun.js
 - **Firefox**: `bun run test:firefox`
 - **WebKit/Safari**: `bun run test:webkit`
 
-### Reporting
+>Running any test will result in a report on `./reports/` directory
 
-- **Generate HTML report**: `bun run test:html-report`
-- **Generate JSON report**: `bun run test:json-report`
-- **Run tests in parallel**: `bun run test:parallel`
-- **Run specific tags**: `bun run test:tags @tagname`
+### Health Check & Quality
 
-### Browser Configuration
+- **Validate project build**: `bun run test:build`
 
-Browser selection is controlled via environment variables in `.env`:
-
-```properties
-# Specify which browser to use
-BROWSER=chrome
-# Other options: firefox, webkit
-```
-
-## 🔧 Development
+- **Health check**: `bun run health` (or `bun run healthcheck`)
+- **Analyze pages**: `bun run pages` (or `bun run analyze:pages`)
+- **Full quality check**: `bun run check` (or `bun run pre-commit`)
+  - _Runs: format → lint → health → build validation_
 
 - **Lint code**: `bun run lint`
 - **Fix linting issues**: `bun run lint:fix`
@@ -70,76 +93,98 @@ BROWSER=chrome
 - **Check formatting**: `bun run format:check`
 - **Type check**: `bun run type-check`
 
-## 📁 Project Structure
+## Project Structure
 
-```
-├── src/                          # Source code
-│   └── features/                 # Gherkin features and test code
-│       ├── step-definitions/     # Step definition implementations
-│       │   └── login-steps.ts
-│       ├── support/              # Test support files
-│       │   ├── world.ts         # Custom World class (global page context)
-│       │   └── hooks.ts         # Test setup/teardown hooks
-│       └── login.feature        # Gherkin scenarios
-├── reports/                      # Test reports and screenshots
-│   └── screenshots/
-├── cucumber.cjs                  # Cucumber configuration
-├── tsconfig.json                 # Main TypeScript configuration
-├── tsconfig.cucumber.json        # Cucumber-specific TypeScript config
-├── .eslintrc.json               # ESLint configuration
-├── .prettierrc                  # Prettier configuration
-└── package.json                 # Project dependencies and scripts
-```
-
-## 📝 Writing Tests
-
-Tests are written in Gherkin format and located in `src/features/`. Example:
-
-### Feature File (`src/features/login.feature`):
-
-```gherkin
-Feature: N2Y Login Page
-  As a user
-  I want to be able to access the N2Y login page
-  So that I can authenticate and access the platform
-
-  Scenario: Successfully load the login page
-    Given I am on the N2Y login page
-    Then the page should load successfully
-    And the page title should contain login information
-    And the page URL should be correct
+```txt
+├── config/
+│   ├── credentials.template.json   # Template for credentials
+│   └── default.json                # Default configuration
+├── reports/                        # Test reports and screenshots
+├── src/
+│   ├── features/                   # Gherkin feature files
+│   ├── pages/                      # Page Object Model
+│   │   ├── base-page.ts           # Base page class
+│   │   ├── page-registry.ts       # Page registry for dynamic loading
+│   ├── steps/                      # Step definitions
+│   └── support/                    # Test support files
+│       ├── hooks.ts               # Cucumber hooks
+│       ├── report-manager.ts      # Report generation
+│       ├── step-hooks.ts          # Step-level hooks
+│       └── world.ts               # Custom world/context
+├── tools/                          # Development tools
+│   ├── gherkin-page-alias.md      # Page aliases documentation
+│   ├── gherkin-page-alias.ts      # Page alias generator
+│   └── healthcheck.ts             # Project health checker
+├── cucumber.cjs                    # Cucumber configuration
+├── eslint.config.mjs              # ESLint configuration
+├── package.json                    # Dependencies and scripts
+├── tsconfig.json                   # TypeScript configuration
+└── tsconfig.cucumber.json         # TypeScript config for Cucumber
 ```
 
-### Step Definitions (`src/features/step-definitions/login-steps.ts`):
+## Adding new pages/tests
 
-```typescript
-import { Given, Then } from '@cucumber/cucumber';
-import { expect } from '@playwright/test';
-import { CustomWorld } from '../support/world';
+### Considerations
 
-Given('I am on the N2Y login page', async function (this: CustomWorld) {
-  await this.page?.goto('https://login.n2y-main.com/Account/Login');
-});
+- **Base Page**: `src/pages/base-page.ts` - Foundation for all page objects
+- **Page Registry**: `src/pages/page-registry.ts` - Dynamic page loading
+- **Page Structure**: Follow URL-based directory structure
+  - Example: `https://app.example.com/user/profile`
+    - → `src/pages/app/user/profile-page.ts`
+    - → `src/steps/app/user/profile-steps.ts`
+    - → `src/features/app/user/profile.feature`
 
-Then('the page should load successfully', async function (this: CustomWorld) {
-  expect(this.page).toBeDefined();
-  await this.page?.waitForLoadState('domcontentloaded');
-});
+### Manual Test Creation
+
+1. Create Feature File
+2. Create Page Object
+3. Create Step Definitions
+
+### AI Test Creation (template)
+
+The project includes Copilot-specific instructions in `.github/copilot-instructions.md`:
+
+- **Page Object Guidelines** - Strict patterns for page creation
+- **Locator Standards** - Preferred selector strategies
+- **Azure Integration** - Enterprise patterns and configurations
+- **Browser Automation** - Best practices for Playwright usage
+
+1. Install and configure [Google dev tools mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/)
+2. Configure Copilot on your IDE
+3. Ask via Copilot `"Generate selectors for https://app.example.com/user/profile use profile as gherkin alias"` \
+  Alternative you can let the AI assign an alias for the page: `"Generate selectors for https://app.example.com/user/profile"`
+
+This will create the skeleton with Classes, Locators, update the Page Registry and will update the documentation, but will not create any steps or features.
+
+## Development Tools
+
+### Health Check
+
+Run comprehensive project validation:
+
+```bash
+bun run health
 ```
 
-## 🎯 Sample Test
+Checks:
 
-The project includes a comprehensive login page test suite with scenarios for:
+- ✅ TypeScript compilation
+- ✅ ESLint validation
+- ✅ Gherkin scenarios
+- ✅ Page registry
+- ✅ Configuration
+- ✅ Dependencies
 
-- Basic page loading verification
-- Login form presence and visibility checks
-- Mobile and desktop responsiveness testing
-- Basic accessibility validation
+## Gherkin documentation
 
-## 📊 Test Reports
+Generate page aliases and documentation:
 
-After running tests, reports are generated in the `reports/` directory:
+```bash
+bun run pages
+```
 
-- **HTML Report**: `reports/cucumber-report.html`
-- **JSON Report**: `reports/cucumber-report.json`
-- **Screenshots**: `reports/screenshots/`
+Auto-generates:
+
+- Page registry mappings
+- URL configurations
+- Gherkin aliases documentation
