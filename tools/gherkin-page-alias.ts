@@ -175,7 +175,7 @@ class GherkinPageAliasAnalyzer {
 
     // Table rows
     for (const [alias, pageInfo] of sortedPages) {
-      markdownContent += `| ${alias} | ${pageInfo.fullUrl} |\n`;
+      markdownContent += `| ${alias} | <${pageInfo.fullUrl}> |\n`;
     }
 
     markdownContent += '\n';

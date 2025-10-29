@@ -6,6 +6,6 @@
 
 > ⚠️ **Auto-generated file** - Do not modify manually. This file is for reference only.
 
-| Alias | Full URL                                 |
-| ----- | ---------------------------------------- |
-| login | https://login.n2y-main.com/Account/Login |
+| Alias | Full URL                                   |
+| ----- | ------------------------------------------ |
+| login | <https://login.n2y-main.com/Account/Login> |
